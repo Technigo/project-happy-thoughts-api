@@ -1,0 +1,26 @@
+// Purpose: Define the Mongoose model for the HappyThoughts collection in the MongoDB database
+// Dependencies: mongoose
+
+import mongoose from 'mongoose';
+
+const happyThoughtSchema = new mongoose.Schema({
+  message: {
+    type: String,
+    required: [true,'A message is required'],
+    minlength: [5, 'Message must be at least 5 characters'],
+    maxlength: [140, 'Message must be at most 140 characters'] 
+  },
+  hearts: {
+    type: Number,
+    default: 0
+  },
+  createdAt: {
+    type: Date,
+    default: () => new Date(),
+    immutable: true
+  }
+});
+
+const HappyThought = mongoose.model('HappyThought', happyThoughtSchema);
+
+export default HappyThought;
