@@ -2,6 +2,7 @@
   "name": "project-happy-thoughts-api",
   "version": "1.0.0",
   "description": "Starter project to get up and running with express quickly",
+  "main": "server.js",
   "scripts": {
     "start": "babel-node server.js",
     "dev": "nodemon server.js --exec babel-node"
@@ -11,10 +12,14 @@
   "dependencies": {
     "@babel/core": "^7.17.9",
     "@babel/node": "^7.16.8",
-    "@babel/preset-env": "^7.16.11",
     "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
     "express": "^4.17.3",
     "mongoose": "^8.0.0",
     "nodemon": "^3.0.1"
-  }
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.26.0"
+  },
+  "type": "module"
 }
