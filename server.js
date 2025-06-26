@@ -71,14 +71,24 @@ app.post("/thoughts", async (req, res) => {
 // Patch-route to update the hearts/likes 
 app.patch("/thoughts/:id/like", async (req, res) => {
   const { id } = req.params;
+  const { action } = req.body; // 'like' or 'unlike'
 
   try {
+    // Determine increment value based on action
+    const incrementValue = action === 'unlike' ? -1 : 1;
+
     // Finding the thought by id and updating the value
     const updatedThought = await Thought.findByIdAndUpdate(
       id,
-      { $inc: { hearts: 1 } },  // Using mongoDB $inc operator = increments the value of hearts with 1 
+      { $inc: { hearts: incrementValue } },  // Using mongoDB $inc operator = increments or decrements the value of hearts
       { new: true, runValidators: true } //validates the update so that it follows the schema provided
     );
+
+    // Ensure hearts don't go below 0
+    if (updatedThought.hearts < 0) {
+      updatedThought.hearts = 0;
+      await updatedThought.save();
+    }
 
     res.status(200).json(updatedThought);
   } catch (error) {
